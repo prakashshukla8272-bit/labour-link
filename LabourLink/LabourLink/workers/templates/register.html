@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Worker Registration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to right, #0d6efd, #198754);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.register-card {
+    border-radius: 20px;
+    border: none;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+}
+
+h3 {
+    font-weight: 700;
+    color: #0d6efd;
+}
+
+h5 {
+    font-weight: 600;
+    color: #198754;
+}
+
+label {
+    font-weight: 500;
+    color: #333;
+}
+
+.form-control {
+    border-radius: 10px;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    transition: 0.3s;
+}
+
+.form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 8px rgba(13,110,253,0.3);
+}
+
+.btn-register {
+    border-radius: 30px;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    background: linear-gradient(to right, #0d6efd, #198754);
+    border: none;
+    transition: 0.3s;
+}
+
+.btn-register:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+hr {
+    border-top: 2px solid #0d6efd;
+}
+
+/* Main Heading */
+h3 {
+    font-weight: 800;   /* Extra bold */
+}
+
+/* Section Heading */
+h5 {
+    font-weight: 700;
+}
+
+/* Labels */
+label {
+    font-weight: 600;
+}
+
+/* Input text */
+.form-control {
+    font-weight: 600;
+}
+
+/* Button text */
+.btn-register {
+    font-weight: 700;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container mt-5 mb-5">
+    <div class="card shadow p-4 register-card">
+        <h3 class="text-center mb-4">Worker Registration</h3>
+
+        <!-- ✅ enctype added -->
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Full Name</label>
+                    <input type="text" name="name" class="form-control"
+                        placeholder="Enter your full name" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Phone Number</label>
+                    <input type="text" name="phone"
+                        class="form-control" placeholder="Enter your mobile number" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Work Category</label>
+                    <input type="text" name="work_type"
+                        class="form-control" placeholder="Electrician / Plumber / Mason / Painter" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>City</label>
+                    <input type="text" name="city"
+                        class="form-control" placeholder="Enter your city or district" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label>Daily Wage (₹)</label>
+                <input type="number" name="daily_rate"
+                    class="form-control" placeholder="Enter your per day charge" required>
+            </div>
+
+            <!-- 🔥 ID Verification Section -->
+            <hr>
+            <h5 class="mb-3">ID Verification</h5>
+
+            <div class="mb-3">
+                <label>Select ID Type</label>
+                <select name="id_type" class="form-control">
+                    <option value="">-- Select ID Type --</option>
+                    <option value="aadhaar">Aadhaar Card</option>
+                    <option value="pan">PAN Card</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label>ID Number</label>
+                <input type="text" name="id_number"
+                    placeholder="Enter ID Number"
+                    class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label>Upload ID Proof</label>
+                <input type="file" name="id_proof"
+                    class="form-control">
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-register">
+                Register
+            </button>
+
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
